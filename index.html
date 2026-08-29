@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shang-En Hsu — Embedded Systems & Comms Engineering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0d1117;
+      --surface:   #161b22;
+      --border:    #21262d;
+      --text:      #e6edf3;
+      --muted:     #8b949e;
+      --accent:    #58a6ff;
+      --accent2:   #3fb950;
+      --tag-bg:    #1f2937;
+      --tag-text:  #93c5fd;
+      --mono:      'IBM Plex Mono', monospace;
+      --sans:      'Inter', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(13,17,23,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 2rem; height: 56px;
+    }
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 90vh;
+      display: flex; align-items: center;
+      padding: 6rem 2rem 4rem;
+      max-width: 860px; margin: 0 auto;
+    }
+    .hero-inner { width: 100%; }
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--accent2);
+      letter-spacing: 0.1em;
+      margin-bottom: 1.2rem;
+    }
+    .hero-name {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 600;
+      line-height: 1.1;
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.02em;
+    }
+    .hero-name span { color: var(--accent); }
+    .hero-role {
+      font-family: var(--mono);
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 1.6rem;
+    }
+    .hero-desc {
+      max-width: 520px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+      line-height: 1.8;
+    }
+    .hero-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.55rem 1.1rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0d1117;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-outline {
+      border-color: var(--border);
+      color: var(--muted);
+      background: var(--surface);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 2rem; max-width: 860px; margin: 0 auto; }
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent2);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 2.5rem;
+      letter-spacing: -0.01em;
+    }
+    hr.divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .about-text { color: var(--muted); font-size: 0.95rem; line-height: 1.85; }
+    .about-text p + p { margin-top: 1em; }
+    .about-list { list-style: none; }
+    .about-list li {
+      display: flex; align-items: baseline; gap: 0.6rem;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .about-list li:last-child { border-bottom: none; }
+    .about-list .key {
+      font-family: var(--mono);
+      color: var(--accent);
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.1rem 1.2rem;
+    }
+    .skill-card-label {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--accent2);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.6rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+    }
+
+    /* ── PROJECTS ── */
+    .projects-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem 1.6rem;
+      transition: border-color 0.2s;
+    }
+    .project-card:hover { border-color: var(--accent); }
+    .project-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 1rem; margin-bottom: 0.7rem;
+    }
+    .project-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .project-links { display: flex; gap: 0.6rem; flex-shrink: 0; }
+    .project-links a {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+    .project-links a:hover { border-color: var(--accent); background: rgba(88,166,255,0.08); }
+    .project-desc {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.75;
+      margin-bottom: 1rem;
+    }
+    .project-result {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent2);
+      margin-bottom: 1rem;
+    }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+    /* ── EDUCATION ── */
+    .edu-list { display: flex; flex-direction: column; gap: 1.2rem; }
+    .edu-item {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 1rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .edu-item:last-child { border-bottom: none; }
+    .edu-year {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding-top: 0.15rem;
+    }
+    .edu-name { font-weight: 500; font-size: 0.95rem; margin-bottom: 0.2rem; }
+    .edu-detail { font-size: 0.83rem; color: var(--muted); }
+
+    /* ── CONTACT ── */
+    .contact-inner { text-align: center; }
+    .contact-inner p { color: var(--muted); font-size: 0.95rem; margin-bottom: 2rem; max-width: 480px; margin-left: auto; margin-right: auto; }
+    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .project-header { flex-direction: column; }
+      .edu-item { grid-template-columns: 1fr; gap: 0.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#home">~/ehsu745</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">// hello, world</p>
+    <h1 class="hero-name">Shang-En <span>Hsu</span></h1>
+    <p class="hero-role">Embedded Systems &amp; Communications Engineering</p>
+    <p class="hero-desc">
+      Building things where hardware meets intelligence —
+      from UART firmware on STM32/ESP32 to edge AI inference on Raspberry Pi.
+      Communications Engineering student at Feng Chia University,
+      open to embedded / SWE internships.
+    </p>
+    <div class="hero-links">
+      <a class="btn btn-primary" href="#projects">View Projects</a>
+      <a class="btn btn-outline" href="https://github.com/Ehsu745" target="_blank">GitHub</a>
+      <a class="btn btn-outline" href="https://www.linkedin.com/in/eric-hsu-1b1810190" target="_blank">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">01 — about</p>
+  <h2 class="section-title">Who I am</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I'm a Communications Engineering student at Feng Chia University (FCU),
+        with a background that spans signal processing theory, embedded firmware,
+        and applied computer vision.
+      </p>
+      <p>
+        Previously enrolled in the ISTM–SFSU dual-degree CS program (GPA 3.5),
+        where I served as TA for Calculus and Business Information Systems.
+        Before university, I attended 42 Silicon Valley — a peer-learning,
+        project-based coding school built around C.
+      </p>
+      <p>
+        I gravitate toward problems where constraints are real:
+        limited memory, noisy channels, real-time deadlines.
+      </p>
+    </div>
+    <ul class="about-list">
+      <li><span class="key">university</span> Feng Chia University</li>
+      <li><span class="key">major</span> Communications Engineering</li>
+      <li><span class="key">languages</span> C, Python</li>
+      <li><span class="key">platforms</span> STM32, ESP32, Raspberry Pi</li>
+      <li><span class="key">protocols</span> UART, SPI, I2C, USB HID</li>
+      <li><span class="key">interests</span> Embedded AI, Signal Processing</li>
+      <li><span class="key">status</span> Open to internships</li>
+    </ul>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">02 — skills</p>
+  <h2 class="section-title">Technical Stack</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <p class="skill-card-label">Embedded</p>
+      <div class="skill-tags">
+        <span class="tag">STM32</span>
+        <span class="tag">ESP32</span>
+        <span class="tag">XIAO</span>
+        <span class="tag">Raspberry Pi</span>
+        <span class="tag">Arduino</span>
+        <span class="tag">TinyUSB</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <p class="skill-card-label">Languages</p>
+      <div class="skill-tags">
+        <span class="tag">C</span>
+        <span class="tag">Python</span>
+        <span class="tag">MATLAB</span>
+        <span class="tag">Bash</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <p class="skill-card-label">Protocols</p>
+      <div class="skill-tags">
+        <span class="tag">UART</span>
+        <span class="tag">USB HID</span>
+        <span class="tag">SPI</span>
+        <span class="tag">I2C</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <p class="skill-card-label">AI / CV</p>
+      <div class="skill-tags">
+        <span class="tag">YOLOv8</span>
+        <span class="tag">MediaPipe</span>
+        <span class="tag">PyTorch</span>
+        <span class="tag">OpenCV</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <p class="skill-card-label">Comms Theory</p>
+      <div class="skill-tags">
+        <span class="tag">OFDM</span>
+        <span class="tag">MIMO</span>
+        <span class="tag">ICI</span>
+        <span class="tag">ZF / MMSE</span>
+        <span class="tag">Channel Coding</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <p class="skill-card-label">Tools</p>
+      <div class="skill-tags">
+        <span class="tag">Git</span>
+        <span class="tag">GitHub Actions</span>
+        <span class="tag">Linux</span>
+        <span class="tag">NumPy</span>
+        <span class="tag">SciPy</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">03 — projects</p>
+  <h2 class="section-title">Selected Work</h2>
+  <div class="projects-list">
+
+    <!-- Gesture -->
+    <div class="project-card">
+      <div class="project-header">
+        <h3 class="project-title">AI Gesture Detection HID Keyboard</h3>
+        <div class="project-links">
+          <a href="https://github.com/Ehsu745/AI-gesture-detection-HID-keyboard" target="_blank">GitHub →</a>
+        </div>
+      </div>
+      <p class="project-desc">
+        Real-time hand gesture recognition system that translates gestures into USB HID keyboard
+        inputs — bridging computer vision inference on Raspberry Pi 4 with firmware running on
+        XIAO ESP32-S3 via a 4-byte UART packet protocol with checksum validation.
+        MediaPipe Hands handles landmark detection; TinyUSB on the ESP32 handles HID enumeration.
+        Migrated GPIO stack to lgpio for Raspberry Pi OS Trixie compatibility.
+      </p>
+      <p class="project-result">→ Real-time static gesture control · UART 4-byte packet + checksum · USB HID via TinyUSB</p>
+      <div class="project-tags">
+        <span class="tag">Python</span>
+        <span class="tag">MediaPipe</span>
+        <span class="tag">ESP32-S3</span>
+        <span class="tag">UART</span>
+        <span class="tag">TinyUSB</span>
+        <span class="tag">Raspberry Pi 4</span>
+        <span class="tag">C (firmware)</span>
+      </div>
+    </div>
+
+    <!-- Metal Parts -->
+    <div class="project-card">
+      <div class="project-header">
+        <h3 class="project-title">Metal Parts Detection &amp; Counting</h3>
+        <div class="project-links">
+          <a href="https://github.com/Ehsu745/metal-parts-recognition" target="_blank">GitHub →</a>
+        </div>
+      </div>
+      <p class="project-desc">
+        Evolved from a MATLAB Faster R-CNN proposal into a PyTorch YOLOv8 reimplementation
+        for real-time metal parts detection and counting on an industrial conveyor line.
+        Converted MATLAB groundTruth .mat annotations to YOLO format via a custom pipeline.
+        Next phase: deploying the model to Raspberry Pi 4 with ESP32-driven physical output
+        — reusing the UART architecture from the gesture project.
+      </p>
+      <p class="project-result">→ 99.5% mAP50 · MATLAB → PyTorch migration · Edge deployment in progress</p>
+      <div class="project-tags">
+        <span class="tag">Python</span>
+        <span class="tag">YOLOv8</span>
+        <span class="tag">PyTorch</span>
+        <span class="tag">OpenCV</span>
+        <span class="tag">MATLAB</span>
+      </div>
+    </div>
+
+    <!-- OFDM -->
+    <div class="project-card">
+      <div class="project-header">
+        <h3 class="project-title">OFDM ICI Analysis — SIMO → MIMO</h3>
+        <div class="project-links">
+          <a href="https://github.com/Ehsu745/simo-ofdm-ici-analysis" target="_blank">SIMO →</a>
+          <a href="https://github.com/Ehsu745/mimo-ofdm-ici-analysis" target="_blank">MIMO →</a>
+        </div>
+      </div>
+      <p class="project-desc">
+        Started as graduation research: a MATLAB SIMO-OFDM simulator rebuilt in Python,
+        extended through four stages — multi-antenna BER simulation, six physical-modeling
+        corrections, time-varying Doppler ICI analysis, and a model-aided 1D-CNN equalizer.
+        Independently extended to full MIMO using a Kronecker channel model with ZF / MMSE / SIC
+        (MMSE-ordered V-BLAST) detectors and a multi-task CNN equalizer.
+        Key finding: CNN improvement over MMSE inverts under high Doppler in MIMO —
+        reproducing and localizing a known generalization limitation in AI-based MIMO detectors
+        reported in the literature (DetNet, OAMPNet, 3GPP Rel-18/19 scope).
+      </p>
+      <p class="project-result">→ CNN improves MMSE by 37.2% (2×2, fdTs=0.2) · PyTorch MPS inference bug isolated &amp; fixed</p>
+      <div class="project-tags">
+        <span class="tag">Python</span>
+        <span class="tag">NumPy</span>
+        <span class="tag">PyTorch</span>
+        <span class="tag">OFDM</span>
+        <span class="tag">MIMO</span>
+        <span class="tag">ZF / MMSE / SIC</span>
+        <span class="tag">CNN</span>
+        <span class="tag">Channel Modeling</span>
+      </div>
+    </div>
+
+    <!-- LOS Multipath -->
+    <div class="project-card">
+      <div class="project-header">
+        <h3 class="project-title">Indoor Multipath Propagation Simulator</h3>
+        <div class="project-links">
+          <a href="https://github.com/Ehsu745/los-multipath-sim" target="_blank">GitHub →</a>
+        </div>
+      </div>
+      <p class="project-desc">
+        Python reimplementation of an indoor multipath propagation simulator using
+        image-method ray tracing, phasor combining, Friis path loss, and NLMS channel
+        estimation. Extended with 2nd-order reflection modeling and OFDM Doppler / ICI analysis.
+      </p>
+      <p class="project-result">→ Image-method ray tracing · NLMS estimation · OFDM Doppler extension</p>
+      <div class="project-tags">
+        <span class="tag">Python</span>
+        <span class="tag">NumPy</span>
+        <span class="tag">Ray Tracing</span>
+        <span class="tag">NLMS</span>
+        <span class="tag">OFDM</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-label">04 — education</p>
+  <h2 class="section-title">Background</h2>
+  <div class="edu-list">
+    <div class="edu-item">
+      <span class="edu-year">2021 — now</span>
+      <div>
+        <p class="edu-name">Feng Chia University</p>
+        <p class="edu-detail">B.S. Communications Engineering · Taichung, Taiwan</p>
+      </div>
+    </div>
+    <div class="edu-item">
+      <span class="edu-year">2019 — 2021</span>
+      <div>
+        <p class="edu-name">ISTM × San Francisco State University</p>
+        <p class="edu-detail">Dual-degree program · Computer Science track · GPA 3.5<br/>TA: Calculus, Business Information Systems</p>
+      </div>
+    </div>
+    <div class="edu-item">
+      <span class="edu-year">2018</span>
+      <div>
+        <p class="edu-name">42 Silicon Valley</p>
+        <p class="edu-detail">Peer-learning coding school · C language · Project-based curriculum</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">05 — contact</p>
+  <h2 class="section-title">Get in touch</h2>
+  <div class="contact-inner">
+    <p>
+      Open to embedded systems / SWE internships and interesting side projects.
+      Best reached via LinkedIn or GitHub.
+    </p>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="https://www.linkedin.com/in/eric-hsu-1b1810190" target="_blank">LinkedIn</a>
+      <a class="btn btn-outline" href="https://github.com/Ehsu745" target="_blank">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Built by Shang-En Hsu · <a href="https://github.com/Ehsu745/Ehsu745.github.io" style="color:var(--accent);text-decoration:none;">Source</a></p>
+</footer>
+
+</body>
+</html>
